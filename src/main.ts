@@ -89,8 +89,6 @@ let material: THREE.ShaderMaterial;
 async function createGLTF() {
   const gltf = await gltfLoader.loadAsync("/shoes.glb");
   const shoes = gltf.scene.children[0];
-  // console.log(shoes.children[0].children[0].children[0].children[0].geometry);
-  console.log(gltf.scene);
   const shoesGeometry = (
     shoes.children[0].children[0].children[0].children[0] as THREE.Mesh
   ).geometry
@@ -252,7 +250,6 @@ function render() {
 function tick() {
   // Timer
   timer.update();
-  const elapsedTime = timer.getElapsed();
 
   // Update Controls
   controls.update();
